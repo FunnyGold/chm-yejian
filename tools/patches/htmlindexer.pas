@@ -1,0 +1,621 @@
+{ Copyright (C) <2008> <Andrew Haines> htmlindexer.pas
+
+  This library is free software; you can redistribute it and/or modify it
+  under the terms of the GNU Library General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or (at your
+  option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE. See the GNU Library General Public License
+  for more details.
+
+  You should have received a copy of the GNU Library General Public License
+  along with this library; if not, write to the Free Software Foundation,
+  Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+}
+{
+  See the file COPYING.FPC, included in this distribution,
+  for details about the copyright.
+}
+{$IFNDEF FPC_DOTTEDUNITS}
+unit HTMLIndexer;
+{$ENDIF FPC_DOTTEDUNITS}
+{$MODE OBJFPC}{$H+}
+interface
+
+{$IFDEF FPC_DOTTEDUNITS}
+uses System.Classes, System.SysUtils, Fcl.FastHtmlParser,{$ifdef userb}fos_redblacktree_gen{$else}Fcl.AVLTree{$endif};
+{$ELSE FPC_DOTTEDUNITS}
+uses htmlrefs, Classes, SysUtils, FastHTMLParser,{$ifdef userb}fos_redblacktree_gen{$else}avl_tree{$endif};
+{$ENDIF FPC_DOTTEDUNITS}
+
+Type
+
+  { TIndexDocument }
+  TIndexDocument = class(TObject)
+  private
+    FDocumentIndex: Integer;
+    FLastEntry : Integer;
+    WordIndex: array of Integer;
+    function getindexentries:integer;
+  public
+    function GetWordIndex(i:integer):integer; inline;
+    procedure AddWordIndex(AIndex: Integer);
+    constructor Create(ADocumentIndex: Integer);
+    property DocumentIndex: Integer read FDocumentIndex;
+    property IndexEntry[i:integer] : Integer read GetWordIndex;
+    property NumberofIndexEntries : integer read getindexentries;
+  end;
+
+  { TIndexedWord }
+  TIndexedWord = class(TObject)
+  private
+    FIsTitle: Boolean;
+    FTheWord: AnsiString;
+    FCachedTopic: TIndexDocument;
+    FDocuments: Array of TIndexDocument;
+    function GetDocument ( TopicIndexNum: Integer ) : TIndexDocument;
+    function GetDocumentCount: Integer;
+  public
+    constructor Create(AWord: AnsiString; AIsTitle: Boolean);
+    destructor Destroy; override;
+    function GetLogicalDocument(AIndex: Integer): TIndexDocument;
+    property TheWord: AnsiString read FTheWord write ftheword; // Always lowercase
+    property DocumentTopic[TopicIndexNum: Integer]: TIndexDocument read GetDocument;
+    property DocumentCount: Integer read GetDocumentCount;
+    property IsTitle: Boolean read FIsTitle write fistitle;
+  end;
+
+  { TIndexedWordList }
+
+  {$ifdef userb}
+  TRBIndexTree = specialize TGFOS_RBTree<AnsiString,TIndexedWord>;
+  {$endif}
+
+  TForEachMethod = procedure (AWord:TIndexedWord) of object;
+  TForEachProcedure = Procedure (AWord:TIndexedWord;state:pointer);
+  TIndexedWordList = class(TObject)
+  private
+    FIndexTitlesOnly: Boolean;
+    FIndexedFileCount: DWord;
+    //vars while processing page
+    FInScript,
+    FInStyle,
+    FInTitle,
+    FInBody: Boolean;
+    FWordCount: Integer; // only words in body
+    FDocTitle: AnsiString;
+    FTopicIndex: Integer;
+    //end vars
+    FTotalDifferentWordLength: DWord;
+    FTotalDIfferentWords: DWord;
+    FTotalWordCount: DWord;
+    FTotalWordLength: DWord;
+    FLongestWord: DWord;
+    FParser: THTMLParser;
+    {$ifdef userb}
+    FAVLTree : TRBIndexTree;
+    {$else}
+    FAVLTree : TAVLTree;
+    Spare :TIndexedWord;
+    {$endif}
+
+    function AddGetWord(AWord: AnsiString; IsTitle: Boolean): TIndexedWord;
+    // callbacks
+    procedure CBFoundTag(NoCaseTag, ActualTag: AnsiString);
+    procedure CBFountText(Text: AnsiString);
+
+    procedure EatWords(Words: AnsiString; IsTitle: Boolean);
+  public
+    constructor Create;
+    destructor  Destroy; override;
+    function  IndexFile(AStream: TStream; ATOPICIndex: Integer; AIndexOnlyTitles: Boolean): AnsiString; // returns the documents <Title>
+    procedure Clear;
+    procedure AddWord(const AWord: TIndexedWord);
+    procedure ForEach(Proc:TForEachMethod);
+    procedure ForEach(Proc:TForEachProcedure;state:pointer);
+    property IndexedFileCount: DWord read FIndexedFileCount;
+    property LongestWord: DWord read FLongestWord;
+    property TotalWordCount: DWord read FTotalWordCount;
+    property TotalDIfferentWords: DWord read FTotalDIfferentWords;
+    property TotalWordLength: DWord read FTotalWordLength;
+    property TotalDifferentWordLength: DWord read FTotalDifferentWordLength;
+    property Words[AWord: AnsiString; IsTitle: Boolean] : TIndexedWord read AddGetWord;
+  end;
+
+implementation
+
+{$IFDEF FPC_DOTTEDUNITS}
+uses Chm.HtmlUtil;
+{$ELSE FPC_DOTTEDUNITS}
+uses HTMLUtil;
+{$ENDIF FPC_DOTTEDUNITS}
+
+Const GrowSpeed = 10;
+
+function Max(ANumber, BNumber: DWord): DWord;
+begin
+  if ANumber > BNumber then
+    Result := ANumber
+  else
+    Result := BNumber;
+end;
+
+const titlexlat : array [boolean] of AnsiChar = ('0','1');
+
+function  makekey( n : AnsiString;istitle:boolean):AnsiString; inline;
+
+begin
+   result:=n+'___'+titlexlat[istitle];
+end;
+
+Function CompareProcObj(Node1, Node2: Pointer): integer;
+var n1,n2 : TIndexedWord;
+begin
+  n1:=TIndexedWord(Node1); n2:=TIndexedWord(Node2);
+  // The words are lowercased as they are added and a reader looks them up
+  // by comparing the stored bytes, so they have to be ordered the same way:
+  // CompareText uppercases first, which sorts '_' after the letters.
+  Result := CompareStr(n1.theword, n2.theword);
+  if Result = 0 then
+  begin
+    Result := ord(n2.IsTitle)-ord(n1.IsTitle);
+  end;
+  if Result < 0 then Result := -1
+  else if Result > 0 then Result := 1;
+end;
+
+{ TIndexedWordList }
+function TIndexedWordList.AddGetWord(AWord: AnsiString; IsTitle: Boolean): TIndexedWord;
+var
+{$ifdef userb}
+   key : AnsiString;
+{$else}
+   n : TAVLTreeNode;
+{$endif}
+begin
+  Result := nil;
+  AWord := LowerCase(AWord);
+ {$ifdef userb}
+   key:=makekey(aword,istitle);
+   if not favltree.Find(key,result) then result:=nil;;
+  {$else}
+  if not assigned(spare) then
+    spare:=TIndexedWord.Create(AWord,IsTitle)
+  else
+    begin
+      spare.TheWord:=aword;
+      spare.IsTitle:=IsTitle;
+    end;
+
+  n:=favltree.FindKey(Spare,@CompareProcObj);
+  if assigned(n) then
+   result:=TIndexedWord(n.Data);
+  {$endif}
+
+  if Result = nil then
+  begin
+    Inc(FTotalDifferentWordLength, Length(AWord));
+    Inc(FTotalDIfferentWords);
+    {$ifdef  userb}
+      result:=TIndexedWord.Create(AWord,IsTitle);
+      favltree.add(key,result);
+    {$else}
+    Result := spare; // TIndexedWord.Create(AWord,IsTitle);
+    spare:=nil;
+    AddWord(Result);
+    {$endif}
+
+    //  if IsTitle then
+    //WriteLn('Creating word: ', AWord);
+    FLongestWord := Max(FLongestWord, Length(AWord));
+  end;
+  Inc(FTotalWordLength, Length(AWord));
+  Inc(FTotalWordCount);
+end;
+
+procedure TIndexedWordList.CBFoundTag(NoCaseTag, ActualTag: AnsiString);
+begin
+  if FInBody then begin
+    if NoCaseTag = '</BODY>' then FInBody := False
+    else if copy(NoCaseTag,1,7) = '<SCRIPT' then FInScript:= True
+    // The parser only looks for the next '>' to end a tag, so a '<' inside
+    // the script, as in "for (i = 0; i < n; i++)", makes it run past
+    // the real </script> and hand it to us in the middle of a bogus tag.
+    // Accept it there too, or everything below the script is left out.
+    else if Pos('</SCRIPT', NoCaseTag) > 0 then FInScript:= False
+    else if copy(NoCaseTag,1,6) = '<STYLE' then FInStyle:= True          // style in body is not WhatWG but is HTML5.2 ?
+    else if Pos('</STYLE', NoCaseTag) > 0 then FInStyle:= False
+
+  end
+  else begin
+    if copy(NoCaseTag,1,6) = '<TITLE' then FInTitle := True
+    else if NoCaseTag = '</TITLE>' then FInTitle := False
+    else if copy(NoCaseTag,1,5) = '<BODY' then FInBody := True
+    else
+  end;
+  if FInBody and FIndexTitlesOnly then FParser.Done := True;
+end;
+
+procedure TIndexedWordList.CBFountText(Text: AnsiString);
+  procedure EmitCjkRuns(const S: AnsiString; IsTitleWord: Boolean);
+  var
+    p: Integer;
+    prev, cur: AnsiString;
+    wi: TIndexedWord;
+    procedure Emit(const W: AnsiString);
+    begin
+      if W = '' then Exit;
+      wi := addgetword(W, IsTitleWord);
+      wi.DocumentTopic[FTopicIndex].AddWordIndex(FWordCount);
+      Inc(FWordCount);
+    end;
+  begin
+    if FTopicIndex < 0 then Exit;
+    p := 1;
+    prev := '';
+    while p <= Length(S) do
+    begin
+      if (p + 2 <= Length(S)) and (Byte(S[p]) >= $E0) and (Byte(S[p]) <= $EF)
+         and (Byte(S[p + 1]) >= $80) and (Byte(S[p + 1]) <= $BF)
+         and (Byte(S[p + 2]) >= $80) and (Byte(S[p + 2]) <= $BF) then
+      begin
+        cur := Copy(S, p, 3);
+        Emit(cur);
+        if prev <> '' then Emit(prev + cur);
+        prev := cur;
+        Inc(p, 3);
+      end
+      else
+      begin
+        prev := '';
+        Inc(p);
+      end;
+    end;
+  end;
+begin
+  if Length(Text) < 1 then
+    Exit;
+
+  if (not FInTitle) and (not FInBody) then
+    Exit;
+  if finscript or FInStyle then
+    exit;
+
+  EatWords(Text, FInTitle and not FInBody);
+  EmitCjkRuns(Text, FInTitle and not FInBody);
+end;
+
+procedure TIndexedWordList.EatWords ( Words: AnsiString; IsTitle: Boolean ) ;
+var
+  WordPtr: PAnsiChar;
+  WordStart: PAnsiChar;
+  InWord: Boolean;
+  IsNumberWord: Boolean;
+  function IsEndOfWord: Boolean;
+  begin
+    Result := not (WordPtr^ in ['a'..'z', '0'..'9', '_', #01, #$DE, #$FE]);
+    if  Result and IsNumberWord then
+      begin
+        // A word starting with a digit goes on over a thousands separator,
+        // which is then dropped from it, and over a decimal point, but only
+        // when a digit follows it: this is what the Microsoft compiler does,
+        // so "1,000" is one word and "7." is just "7".
+        if WordPtr[0] = ',' then
+          Result := False
+        else if (WordPtr[0] = '.') and (WordPtr[1] in ['0'..'9']) then
+          Result := False;
+      end;
+    if Result and InWord then
+      Result := Result and (WordPtr[0] <> '''');
+  ;
+  end;
+  var
+    WordIndex: TIndexedWord;
+    WordName: AnsiString;
+    FPos: Integer;
+    i, j, k: Integer;
+    Decoded: AnsiString;
+  // Used both when a word ends and at the end of the text, so that the last
+  // word of a text loses its apostrophes and thousands separators too:
+  // otherwise a "1," ending a table cell is indexed as "1," and not found.
+  procedure AddCurrentWord;
+  begin
+    WordName := Copy(WordStart, 0, (WordPtr-WordStart));
+    FPos := Pos('''', WordName);
+    while FPos > 0 do
+    begin
+      Delete(WordName, FPos, 1);
+      FPos := Pos('''', WordName);
+    end;
+    FPos := Pos(',', WordName);
+    while FPos > 0 do
+    begin
+      Delete(WordName, FPos, 1);
+      FPos := Pos(',', WordName);
+    end;
+    WordIndex := addgetword(wordname,istitle);
+    WordIndex.DocumentTopic[FTopicIndex].AddWordIndex(FWordCount);
+    Inc(FWordCount);
+  end;
+begin
+  if IsTitle then
+    FDocTitle := Words;
+  Words := LowerCase(Words);
+
+  // A character entity separates words but is not one itself: otherwise the
+  // digits of a numeric one are indexed as a word of their own, which shifts
+  // the position of every word following it in the document. One standing
+  // for an ASCII character is that character though, so that the &#39; of
+  // "doesn&#39;t" keeps the word together as an apostrophe written as such.
+  // The text is rewritten in place, at k, as a reference is never shorter
+  // than what replaces it.
+  i := 1;
+  k := 0;
+  while i <= Length(Words) do
+    begin
+      if Words[i] = '&' then
+        begin
+          j := i + 1;
+          while (j <= Length(Words)) and (j - i <= 10)
+                and not (Words[j] in [';', ' ', '&']) do
+            Inc(j);
+          if (j <= Length(Words)) and (Words[j] = ';') then
+            begin
+              Decoded := LowerCase(DecodeCharRefs(Copy(Words, i, j - i + 1)));
+              Inc(k);
+              if Length(Decoded) = 1 then
+                Words[k] := Decoded[1]
+              else
+                Words[k] := ' ';
+              i := j + 1;
+              Continue;
+            end;
+        end;
+      Inc(k);
+      Words[k] := Words[i];
+      Inc(i);
+    end;
+  SetLength(Words, k);
+
+  WordStart := PAnsiChar(Words);
+  WordPtr := WordStart;
+  IsNumberWord := False;
+  InWord := False;
+  repeat
+    if InWord and IsEndOfWord then
+    begin
+      AddCurrentWord;
+      InWord := False;
+      IsNumberWord := False;
+    end
+    else if not InWord and not IsEndOfWord then
+    begin
+      InWord := True;
+      WordStart := WordPtr;
+      IsNumberWord := WordPtr^ in ['0'..'9'];
+    end;
+    Inc(WordPtr);
+  until WordPtr^ = #0;
+
+  if InWord then
+    AddCurrentWord;
+end;
+
+function defaultindexedword : TIndexedWord;
+
+begin
+  result:=Tindexedword.create('',false);
+end;
+
+constructor TIndexedWordList.Create;
+begin
+  inherited;
+  {$ifdef userb}
+  FAVLTree :=TRBIndexTree.create(@default_rb_string_compare,
+                                 @defaultindexedword,
+                                 @default_rb_string_undef );
+  {$else}
+  favltree:=TAVLTree.Create(@CompareProcObj);
+  spare:=nil;
+  {$endif}
+end;
+
+procedure FreeObject(const Obj:TIndexedWord);
+begin
+ obj.free;
+end;
+
+
+destructor TIndexedWordList.Destroy;
+begin
+  clear;
+  {$ifndef userb}
+  if assigned(spare) then spare.free;
+  {$endif}
+  favltree.free;
+  inherited Destroy;
+end;
+
+function TIndexedWordList.IndexFile(AStream: TStream; ATOPICIndex: Integer; AIndexOnlyTitles: Boolean): AnsiString;
+var
+  TheFile: AnsiString;
+begin
+  FInBody := False;
+  FInTitle:= False;
+  FInScript := False;
+  FInStyle := False;
+  FIndexTitlesOnly := AIndexOnlyTitles;
+  FWordCount := 0;
+  FTopicIndex := ATOPICIndex;
+  FIndexedFileCount := FIndexedFileCount +1;
+
+  SetLength(TheFile, AStream.Size+1);
+  AStream.Position := 0;
+  AStream.Read(TheFile[1], AStream.Size);
+  TheFile[Length(TheFile)] := #0;
+
+  FParser := THTMLParser.Create(@TheFile[1]);
+  FParser.OnFoundTag := @CBFoundTag;
+  FParser.OnFoundText := @CBFountText;
+  FParser.Exec;
+  FParser.Free;
+
+  Result := FDocTitle;
+  FDocTitle := '';
+  FInBody := False;
+  FInTitle:= False;
+  FInScript := False;
+  FInStyle := False;
+  FWordCount := 0;
+  FTopicIndex := -1;
+
+  AStream.Position := 0;
+end;
+
+procedure TIndexedWordList.Clear;
+begin
+  {$ifdef userb}
+   fAvlTree.ClearN(@FreeObject);
+  {$else}
+  fAvlTree.FreeAndClear;
+  {$endif}
+end;
+
+procedure TIndexedWordList.AddWord(const AWord: TIndexedWord);
+begin
+ {$ifdef userb}
+  favltree.add(makekey(aword.theword,aword.istitle),AWord);
+ {$else}
+  favltree.add(aword);
+ {$endif}
+end;
+
+procedure TIndexedWordList.ForEach(Proc:TForEachMethod);
+{$ifdef userb}
+var key : AnsiString;
+    val:TIndexedWord;
+{$else}
+var
+    AVLNode   : TAVLTreeNode;
+{$endif}
+begin
+ {$ifdef userb}
+    if favltree.FirstNode(key,val) then
+      begin  // Scan it forward
+        repeat
+          proc(val);
+        until not favltree.FindNext(key,val);
+      end;
+ {$else}
+   AVLNode:=fAVLTree.FindLowest;
+   while (AVLNode<>nil) do
+      begin
+        Proc(TIndexedWord(AVLNode.Data));
+        AVLNode:=FAVLTree.FindSuccessor(AVLNode)
+      end;
+ {$endif}
+end;
+
+procedure TIndexedWordList.ForEach(Proc:TForEachProcedure;state:pointer);
+
+{$ifdef userb}
+var key : AnsiString;
+    val:TIndexedWord;
+{$else}
+var
+    AVLNode   : TAVLTreeNode;
+{$endif}
+begin
+ {$ifdef userb}
+    if favltree.FirstNode(key,val) then
+      begin  // Scan it forward
+        repeat
+          proc(val,state);
+        until not favltree.FindNext(key,val);
+      end;
+ {$else}
+   AVLNode:=fAVLTree.FindLowest;
+   while (AVLNode<>nil) do
+      begin
+        Proc(TIndexedWord(AVLNode.Data),State);
+        AVLNode:=FAVLTree.FindSuccessor(AVLNode)
+      end;
+  {$endif}
+end;
+
+{ TIndexedWord }
+function TIndexedWord.GetDocument ( TopicIndexNum: Integer ) : TIndexDocument;
+var
+  i: Integer;
+begin
+  Result := nil;
+  if (FCachedTopic <> nil) and (FCachedTopic.FDocumentIndex = TopicIndexNum) then
+    Exit(FCachedTopic);
+
+  for i := 0 to High(FDocuments) do
+    if FDocuments[i].FDocumentIndex = TopicIndexNum then
+      Exit(FDocuments[i]);
+  if Result = nil then
+  begin
+    Result := TIndexDocument.Create(TopicIndexNum);
+    SetLength(FDocuments, Length(FDocuments)+1);
+    FDocuments[High(FDocuments)] := Result;
+  end;
+  FCachedTopic := Result;
+end;
+
+function TIndexedWord.GetDocumentCount: Integer;
+begin
+  Result := Length(FDocuments);
+end;
+
+constructor TIndexedWord.Create(AWord: AnsiString; AIsTitle: Boolean);
+begin
+  FTheWord := AWord;
+  FIsTitle := AIsTitle;
+end;
+
+destructor TIndexedWord.Destroy;
+var
+  i: Integer;
+begin
+  // here the word removed itself from the linked list. But it can't
+  // touch the AVL tree here.
+  for i := 0 to High(FDocuments) do
+    FreeAndNil(FDocuments[i]);
+  inherited Destroy;
+end;
+
+function TIndexedWord.GetLogicalDocument ( AIndex: Integer ) : TIndexDocument;
+begin
+  Result := FDocuments[AIndex];;
+end;
+
+{ TIndexDocument }
+procedure TIndexDocument.AddWordIndex ( AIndex: Integer ) ;
+begin
+  if FLastEntry>=Length(WordIndex) Then
+  SetLength(WordIndex, Length(WordIndex)+GrowSpeed);
+  WordIndex[FLastEntry] := AIndex;
+  Inc(FLastEntry);
+end;
+
+constructor TIndexDocument.Create ( ADocumentIndex: Integer ) ;
+begin
+  FDocumentIndex := ADocumentIndex;
+  flastentry:=0;
+end;
+
+function TIndexDocument.GetWordIndex(i:integer):integer;
+begin
+  result:=WordIndex[i];
+end;
+
+function TIndexDocument.getindexentries:integer;
+begin
+ result:=flastentry;
+end;
+
+end.
