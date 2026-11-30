@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>ChmYeJiang</AssemblyName>
     <RootNamespace>ChmYeJiang</RootNamespace>
-    <Version>3.5.1</Version>
+    <Version>3.6.0</Version>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <Product>CHM 页匠</Product>
     <AssemblyTitle>CHM 页匠</AssemblyTitle>

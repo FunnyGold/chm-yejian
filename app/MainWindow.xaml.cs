@@ -86,6 +86,7 @@ public partial class MainWindow : Window
         FtsCheck.IsChecked = _settings.EnableFts;
         SpacingCheck.IsChecked = _settings.KeepWordSpacing;
         GbkCheck.IsChecked = _settings.GbkPages;
+        AutoUpdateCheck.IsChecked = _settings.AutoCheckUpdate;
         if (!string.IsNullOrEmpty(_settings.LastDocxPath))
         {
             DocxBox.Text = _settings.LastDocxPath;
@@ -109,6 +110,10 @@ public partial class MainWindow : Window
             AddRecent(last);
         }
         Log("就绪。选 docx 构建，或导入 CHM 后到「编辑」页改内容。");
+
+        AutoUpdateCheck.IsChecked = _settings.AutoCheckUpdate;
+        if (!Quiet && _settings.AutoCheckUpdate)
+            Dispatcher.BeginInvoke(new Action(() => _ = CheckUpdateAfterStartupAsync()));
 
         // 启动时列出最近的工作区，供选择进入（命令行/自测模式不弹）
         if (!Quiet && _settings.Recent.Count > 0)
@@ -648,6 +653,7 @@ public partial class MainWindow : Window
         _settings.EnableFts = FtsCheck.IsChecked == true;
         _settings.KeepWordSpacing = SpacingCheck.IsChecked == true;
         _settings.GbkPages = GbkCheck.IsChecked == true;
+        _settings.AutoCheckUpdate = AutoUpdateCheck.IsChecked == true;
         BuildService.FtsEnabled = _settings.EnableFts;
         _settings.Save();
 
@@ -2256,6 +2262,90 @@ public partial class MainWindow : Window
     {
         OutBox.Text = workspace;
         return await ExportPdfToAsync(workspace, outPdf);
+    }
+
+    private async Task CheckUpdateAfterStartupAsync()
+    {
+        try
+        {
+            await Task.Delay(3000);
+            await CheckUpdateAsync(false);
+        }
+        catch { }
+    }
+
+    // ---------------------------------------------------------------- 自动更新
+    private async void CheckUpdate_Click(object sender, RoutedEventArgs e) => await CheckUpdateAsync(true);
+
+    private async Task CheckUpdateAsync(bool manual)
+    {
+        try
+        {
+            if (manual)
+            {
+                StatusText.Text = "正在检查更新…";
+                SetProgress(15, "检查更新…");
+            }
+
+            var (info, err) = await UpdateService.CheckAsync();
+            if (info is null)
+            {
+                if (manual)
+                {
+                    var msg = err is null
+                        ? "已是最新版本（" + UpdateService.CurrentVersionText + "）。"
+                        : "检查失败：" + err;
+                    MessageBox.Show(this, msg, "检查更新", MessageBoxButton.OK, MessageBoxImage.Information);
+                    StatusText.Text = msg;
+                }
+                return;
+            }
+
+            if (!manual && string.Equals(_settings.SkippedVersion, info.Version, StringComparison.OrdinalIgnoreCase))
+                return;
+
+            var text = "发现新版本 " + info.Version + "（当前 " + UpdateService.CurrentVersionText + "）\n\n"
+                       + "现在下载并更新吗？更新包会自动下载、替换并重启程序。\n\n"
+                       + "「是」= 立即更新　「否」= 稍后　「取消」= 跳过此版本";
+            var r = MessageBox.Show(this, text, "发现新版本",
+                MessageBoxButton.YesNoCancel, MessageBoxImage.Information);
+
+            if (r == MessageBoxResult.No) { StatusText.Text = "已发现新版本 " + info.Version + "，稍后再更新"; return; }
+            if (r == MessageBoxResult.Cancel)
+            {
+                _settings.SkippedVersion = info.Version;
+                _settings.Save();
+                StatusText.Text = "已跳过版本 " + info.Version;
+                return;
+            }
+
+            await ApplyUpdateAsync(info);
+        }
+        catch (Exception ex)
+        {
+            Log("✗ 检查更新失败：" + ex.Message);
+            if (manual) MessageBox.Show(this, "检查更新失败：" + ex.Message, "错误",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    private async Task ApplyUpdateAsync(UpdateInfo info)
+    {
+        SetProgress(25, "下载更新 " + info.Version + "…");
+        var zip = await UpdateService.DownloadAsync(info, (p, done, total) =>
+        {
+            Dispatcher.Invoke(() => SetProgress(25 + p * 60,
+                $"下载 {done / 1048576.0:F1} / {Math.Max(total, info.AssetSize) / 1048576.0:F1} MB"));
+        });
+
+        SetProgress(92, "准备替换…");
+        var (script, _) = UpdateService.PrepareApply(zip);
+        UpdateService.RunUpdater(script);
+        SetProgress(100, "即将重启…");
+        MessageBox.Show(this,
+            "更新已下载完成。\n\n程序会立即退出，几秒后自动重启为新版本。",
+            "更新", MessageBoxButton.OK, MessageBoxImage.Information);
+        Application.Current.Shutdown();
     }
 
     private async void ExportPdf_Click(object sender, RoutedEventArgs e)

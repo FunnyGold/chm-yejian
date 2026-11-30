@@ -91,6 +91,11 @@
                                               VerticalAlignment="Center" IsChecked="True"
                                               ToolTip="CHM 在手机等阅读器里按 ANSI 解码，用 GBK 最稳；生僻字会自动写成 &amp;#NNNN; 实体，不丢字" />
                                 </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,20,8">
+                                    <CheckBox x:Name="AutoUpdateCheck" Content="启动时检查更新" FontSize="13"
+                                              VerticalAlignment="Center" IsChecked="True"
+                                              ToolTip="从 GitHub Releases 检查新版本；发现后可一键下载、自动替换并重启" />
+                                </StackPanel>
                               </WrapPanel>
                             <Grid Margin="0,2,0,0">
                                 <Grid.ColumnDefinitions>
@@ -127,6 +132,9 @@
                                 Margin="10,0,0,0" Click="Settings_Click" />
                         <Button x:Name="OpenOutBtn" Content="打开输出目录" Style="{StaticResource GhostButton}"
                                 Margin="10,0,0,0" Click="OpenOut_Click" IsEnabled="False" />
+                        <Button x:Name="UpdateBtn" Content="检查更新" Style="{StaticResource GhostButton}"
+                                Margin="10,0,0,0" Click="CheckUpdate_Click"
+                                ToolTip="从 GitHub Releases 查询新版本" />
                         <Button x:Name="PdfBuildBtn" Content="导出 PDF…" Style="{StaticResource GhostButton}"
                                 Margin="10,0,0,0" Click="PdfFromBuild_Click"
                                 ToolTip="把工作区用 Edge 无头模式打印成 PDF（需要系统装有 Microsoft Edge）" />

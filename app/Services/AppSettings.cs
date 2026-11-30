@@ -41,6 +41,12 @@ public sealed class AppSettings
     public bool KeepWordSpacing { get; set; } = true;
     public bool GbkPages { get; set; } = true;
 
+    /// <summary>启动时检查更新</summary>
+    public bool AutoCheckUpdate { get; set; } = true;
+
+    /// <summary>用户选择「跳过此版本」时记录的版本号</summary>
+    public string? SkippedVersion { get; set; }
+
     /// <summary>选中 HTML 页时默认进入改字模式</summary>
     public bool WysiwygDefault { get; set; } = false;
 

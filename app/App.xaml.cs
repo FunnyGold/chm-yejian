@@ -44,6 +44,20 @@ public partial class App : Application
         // 主题的控件模板必须在创建窗口之前合并，否则已有控件不会套用
         try { ThemeService.ApplyControlTheme(AppSettings.Load().Theme); } catch { }
 
+        if (e.Args.Length > 0 && e.Args[0].Equals("--check-update", StringComparison.OrdinalIgnoreCase))
+        {
+            AttachConsole(-1);
+            Shutdown(await RunCheckUpdateAsync(e.Args.Skip(1).ToArray()));
+            return;
+        }
+
+        if (e.Args.Length > 0 && e.Args[0].Equals("--update-prepare", StringComparison.OrdinalIgnoreCase))
+        {
+            AttachConsole(-1);
+            Shutdown(RunUpdatePrepare(e.Args.Skip(1).ToArray()));
+            return;
+        }
+
         if (e.Args.Length > 0 && e.Args[0].Equals("--cli", StringComparison.OrdinalIgnoreCase))
         {
             AttachConsole(-1);
@@ -685,6 +699,60 @@ public partial class App : Application
     }
 
     /// <summary>--uitest-templates &lt;工作区&gt;：五种模板各建一页，检查骨架标记</summary>
+    /// <summary>--check-update [假装当前版本]：查询 GitHub 上的最新 Release</summary>
+    private static async Task<int> RunCheckUpdateAsync(string[] args)
+    {
+        var current = Services.UpdateService.CurrentVersionText;
+        Version? baseline = null;
+        if (args.Length > 0 && Services.UpdateService.ParseVersion(args[0]) is Version fake)
+        {
+            baseline = fake;
+            Console.WriteLine($"[update] 假装当前版本={fake}（仅用于测试）");
+        }
+        var (info, err) = await Services.UpdateService.CheckAsync(baseline);
+        Console.WriteLine($"[update] current={current}");
+        if (info is null)
+        {
+            Console.WriteLine(err is null ? "[update] 已是最新（没有更新的版本）" : "[update] 检查失败: " + err);
+            return err is null ? 0 : 3;
+        }
+        Console.WriteLine($"[update] latest={info.Version} tag={info.Tag}");
+        Console.WriteLine($"[update] asset={info.AssetName} size={info.AssetSize / 1024.0 / 1024.0:F1}MB");
+        Console.WriteLine($"[update] url={info.AssetUrl}");
+        Console.WriteLine($"[update] page={info.NotesUrl}");
+        return 0;
+    }
+
+    /// <summary>--update-prepare &lt;zip&gt;：解包到暂存并生成替换脚本（不执行、不改本程序）</summary>
+    private static int RunUpdatePrepare(string[] args)
+    {
+        if (args.Length < 1 || !File.Exists(args[0]))
+        {
+            Console.WriteLine("用法: ChmYeJiang.exe --update-prepare <更新包.zip>");
+            return 2;
+        }
+        try
+        {
+            var (script, staging) = Services.UpdateService.PrepareApply(args[0]);
+            var exe = Directory.EnumerateFiles(staging, "ChmYeJiang.exe", SearchOption.AllDirectories)
+                .FirstOrDefault();
+            var scriptOk = File.Exists(script) && File.ReadAllText(script).Contains("robocopy");
+            Console.WriteLine($"[update-prepare] staging={staging}");
+            Console.WriteLine($"[update-prepare] exe={(exe ?? "(缺失)")}");
+            Console.WriteLine($"[update-prepare] script={script} robocopy={scriptOk}");
+            Console.WriteLine($"[update-prepare] files={Directory.EnumerateFiles(staging, "*", SearchOption.AllDirectories).Count()}");
+            // 清理暂存与脚本，避免留下垃圾（真实更新时会由脚本自己删）
+            try { Directory.Delete(staging, true); } catch { }
+            try { File.Delete(script); } catch { }
+            return exe is not null && scriptOk ? 0 : 1;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("[update-prepare] 失败: " + ex.Message);
+            return 1;
+        }
+    }
+
     /// <summary>--uitest-pdf &lt;工作区&gt; &lt;输出.pdf&gt;：走构建页的 PDF 导出路径</summary>
     private static async Task<int> RunUiPdfTestAsync(string[] args)
     {
