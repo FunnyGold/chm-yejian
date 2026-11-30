@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        working-directory: app
+        run: dotnet build -c Release
+
+      - name: Publish (self-contained runtime not included)
+        working-directory: app
+        run: dotnet publish -c Release -r win-x64 --self-contained false -o ../dist/ChmYeJiang
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChmYeJiang-win-x64
+          path: dist/ChmYeJiang
+          if-no-files-found: warn
