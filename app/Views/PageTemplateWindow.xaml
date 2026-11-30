@@ -1,0 +1,25 @@
+<Window x:Class="ChmYeJiang.Views.PageTemplateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择页面模板" Height="400" Width="520"
+        Background="White" WindowStartupLocation="CenterOwner"
+        FontFamily="Microsoft YaHei UI" ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="选一个骨架，生成后可直接在改字模式里填内容。"
+                   FontSize="12.5" Foreground="{StaticResource MutedBrush}" Margin="2,0,0,10" />
+
+        <StackPanel Grid.Row="1" x:Name="Options" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="取消" Style="{StaticResource GhostButton}" IsCancel="True" Click="Cancel_Click" />
+            <Button Content="创建" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"
+                    IsDefault="True" Click="Ok_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

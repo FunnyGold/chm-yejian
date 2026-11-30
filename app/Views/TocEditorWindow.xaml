@@ -1,0 +1,60 @@
+<Window x:Class="ChmYeJiang.Views.TocEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="目录编辑" Height="620" Width="820"
+        Background="White" WindowStartupLocation="CenterOwner"
+        FontFamily="Microsoft YaHei UI">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="SummaryText" FontSize="12.5" Margin="0,0,0,8"
+                   Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ListBox Grid.Column="0" x:Name="ItemList" BorderBrush="{StaticResource BorderBrushSoft}"
+                     FontFamily="Consolas, Microsoft YaHei UI" FontSize="12.5"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                <ListBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="在此后插入空白页面…" Click="InsertPage_Click" />
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+            </ListBox>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" Width="96">
+                <Button Content="↑ 上移" Style="{StaticResource GhostButton}" Click="MoveUp_Click" />
+                <Button Content="↓ 下移" Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                        Click="MoveDown_Click" />
+                <Button Content="← 升级" Style="{StaticResource GhostButton}" Margin="0,14,0,0"
+                        Click="Promote_Click" />
+                <Button Content="→ 降级" Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                        Click="Demote_Click" />
+                <Button Content="删除目录项" Style="{StaticResource GhostButton}" Margin="0,14,0,0"
+                        Click="Delete_Click" />
+                <Button Content="删除页面文件…" Style="{StaticResource GhostButton}" Margin="0,6,0,0"
+                        Click="DeletePageFile_Click" />
+                <Button Content="插入空白页…" Style="{StaticResource GhostButton}" Margin="0,14,0,0"
+                        Click="InsertPage_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                       Text="改动会写入 toc.json，并在下次「重新打包」时重新生成 .hhc。" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="保存" Style="{StaticResource PrimaryButton}" Click="Save_Click" />
+                <Button Content="取消" Style="{StaticResource GhostButton}" Margin="10,0,0,0"
+                        IsCancel="True" Click="Cancel_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ChmYeJiang</AssemblyName>
+    <RootNamespace>ChmYeJiang</RootNamespace>
+    <Version>3.5.1</Version>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Product>CHM 页匠</Product>
+    <AssemblyTitle>CHM 页匠</AssemblyTitle>
+    <Company>CHM 页匠</Company>
+    <Description>把 Word 书稿装订成 CHM 手册</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup Label="Python scripts">
+    <None Include="..\tools\docx2html.py" Link="tools\docx2html.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\tools\make_hhp.py" Link="tools\make_hhp.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\tools\chm_import.py" Link="tools\chm_import.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\tools\verify_chm.py" Link="tools\verify_chm.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\tools\make_print_html.py" Link="tools\make_print_html.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\tools\chm_reader.py" Link="tools\chm_reader.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Label="CHM compiler (Free Pascal, GPL - personal use only)">
+    <None Include="..\tools\chmcmd.exe" Link="tools\chmcmd.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('..\tools\chmcmd.exe')" />
+    <None Include="..\tools\fpc\install\bin\i386-win32\chmcmd.exe" Link="tools\chmcmd.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="!Exists('..\tools\chmcmd.exe') AND Exists('..\tools\fpc\install\bin\i386-win32\chmcmd.exe')" />
+  </ItemGroup>
+
+  <ItemGroup Label="7-Zip (LGPL) for CHM extraction">
+    <None Include="..\tools\7z.exe" Link="tools\7z.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('..\tools\7z.exe')" />
+    <None Include="..\tools\7z.dll" Link="tools\7z.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('..\tools\7z.dll')" />
+    <None Include="..\tools\7-Zip-License.txt" Link="tools\7-Zip-License.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('..\tools\7-Zip-License.txt')" />
+  </ItemGroup>
+
+  <ItemGroup Label="Portable Python runtime (embeddable + python-docx + lxml)">
+    <None Include="..\tools\python\**\*" Link="python\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('..\tools\python\python.exe')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

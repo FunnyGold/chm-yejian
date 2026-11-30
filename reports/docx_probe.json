@@ -1,0 +1,1211 @@
+{
+  "file": "群友无限融合流规则书V03.10.docx",
+  "size_bytes": 1079553,
+  "verdict": "A 类（结构良好：标题层级连续）",
+  "paragraphs_total": 9836,
+  "paragraphs_nonempty": 8596,
+  "total_chars": 218506,
+  "body_base_pt": 11.0,
+  "doc_default_pt": 11.0,
+  "headings_total": 185,
+  "heading_levels": {
+    "1": 1,
+    "2": 4,
+    "3": 17,
+    "4": 37,
+    "5": 64,
+    "6": 34,
+    "7": 21,
+    "8": 7
+  },
+  "heading_coverage_pct": 2.15,
+  "tables": 62,
+  "table_rows": 263,
+  "images_inline": 7,
+  "images_anchor_floating": 0,
+  "images_legacy_pict": 338,
+  "omml_equations": 0,
+  "ole_objects": 2,
+  "hyperlinks_external": 0,
+  "hyperlinks_internal": 13,
+  "fields": {},
+  "bookmarks": 13,
+  "toc_bookmarks": 0,
+  "content_controls_sdt": 0,
+  "numbered_paragraphs": 1556,
+  "sections": 1,
+  "has_header": false,
+  "has_footer": false,
+  "media": {
+    "png": 7,
+    "emf": 2
+  },
+  "media_bytes": 409257,
+  "top_styles": [
+    [
+      "Normal",
+      8099
+    ],
+    [
+      "List Paragraph",
+      1552
+    ],
+    [
+      "Heading 5",
+      64
+    ],
+    [
+      "Heading 4",
+      37
+    ],
+    [
+      "Heading 6",
+      34
+    ],
+    [
+      "Heading 7",
+      21
+    ],
+    [
+      "Heading 3",
+      17
+    ],
+    [
+      "Heading 8",
+      7
+    ],
+    [
+      "Heading 2",
+      4
+    ],
+    [
+      "Heading 1",
+      1
+    ]
+  ],
+  "body_size_hist": [
+    [
+      11.0,
+      8402
+    ],
+    [
+      9.0,
+      9
+    ]
+  ],
+  "headings_with_outline_only": [],
+  "headings_with_style_only": [],
+  "big_text_without_structure": [],
+  "heading_tree": [
+    {
+      "level": 1,
+      "text": "无限融合流规则书V03.10",
+      "para": 0,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 2,
+      "text": "引导首页",
+      "para": 1,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "更新目录",
+      "para": 10,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "详细更新日志",
+      "para": 174,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "攻击与防御关系预览",
+      "para": 200,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "属性、分数、XP与自学等兑换关系预览",
+      "para": 203,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "角色模板与ST工具",
+      "para": 206,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "建议禁用列表",
+      "para": 209,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 2,
+      "text": "测试页面",
+      "para": 212,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 2,
+      "text": "规则部分",
+      "para": 215,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "本书说明",
+      "para": 216,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "建立人物卡",
+      "para": 223,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "建卡",
+      "para": 225,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "属性概述",
+      "para": 227,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "传奇属性",
+      "para": 258,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "属性值的增减",
+      "para": 302,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "战斗相关",
+      "para": 351,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "战斗规则",
+      "para": 352,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "远程规则",
+      "para": 353,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "毒素/蛊虫",
+      "para": 356,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "生命上限（生命值）、意志力与能量池",
+      "para": 480,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "生命上限：",
+      "para": 482,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "受伤：",
+      "para": 496,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "侦察与定位",
+      "para": 507,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "战斗辅助规则",
+      "para": 536,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "暴击骰（未实装）",
+      "para": 538,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "特殊规则相关",
+      "para": 541,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "自学规则",
+      "para": 543,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "超凡神圣",
+      "para": 570,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "撰写规则",
+      "para": 872,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "通用基础特性表参考(改版3)",
+      "para": 874,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "海马",
+      "para": 876,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "无限融合流",
+      "para": 888,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "关键字相关",
+      "para": 894,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "物品关键字（扩展关键词）",
+      "para": 895,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "模组/武器关键字",
+      "para": 899,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "七日世界相关关键字",
+      "para": 900,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "太吾绘卷相关关键字",
+      "para": 912,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "法术关键字与法术位",
+      "para": 914,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 2,
+      "text": "资源部分",
+      "para": 918,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "血统",
+      "para": 920,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "人类血统",
+      "para": 921,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "特异本质",
+      "para": 922,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "墨提斯血统",
+      "para": 923,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "死亡医师",
+      "para": 959,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "昂扬的战场之龙",
+      "para": 1054,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "魔幻本质",
+      "para": 1244,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "翼人族",
+      "para": 1245,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "晓之荷鲁斯血统",
+      "para": 1316,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "中二病血统",
+      "para": 1371,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "影之国的女王",
+      "para": 1516,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "天眷者-血统",
+      "para": 1551,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "北欧战士血统",
+      "para": 1605,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "星辰之子",
+      "para": 1666,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "基沃托斯学生",
+      "para": 1714,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "非人类",
+      "para": 1761,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "魔幻本质",
+      "para": 1762,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "魔力种",
+      "para": 1763,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "其他生物",
+      "para": 1805,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "光之勇者",
+      "para": 1806,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "特异本质",
+      "para": 1882,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "动物",
+      "para": 1883,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "咩咩子",
+      "para": 1884,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "斑鸠",
+      "para": 2028,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "泰拉小动物",
+      "para": 2078,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "天马骑士",
+      "para": 2109,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "Blood血统（非人类）",
+      "para": 2145,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "黑暗生物",
+      "para": 2351,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "玛丽小姐",
+      "para": 2352,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "邪恶哈基米",
+      "para": 2397,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "德古拉",
+      "para": 2437,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "光明生物",
+      "para": 2622,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "吊带袜天使",
+      "para": 2623,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "改造",
+      "para": 2678,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "特异本质改造",
+      "para": 2679,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "星云气体改造",
+      "para": 2681,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "忍者杀手（改造）",
+      "para": 3077,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "咕咕夫斯基",
+      "para": 3130,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "魔幻本质改造",
+      "para": 3222,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "恶魔契约",
+      "para": 3224,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "魔女因子",
+      "para": 3567,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "新绿之魔法少女",
+      "para": 3610,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "秘血改造",
+      "para": 3643,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "天眷者-改造",
+      "para": 3744,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "祖安怒兽",
+      "para": 3911,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "技艺",
+      "para": 4017,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "肉搏技艺",
+      "para": 4018,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "逍遥拳法",
+      "para": 4020,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "任意武器",
+      "para": 4047,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "八极天",
+      "para": 4048,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "心法",
+      "para": 4091,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "逍遥心法",
+      "para": 4093,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "其他能力",
+      "para": 4109,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "黎明杀机技能组",
+      "para": 4111,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "流派",
+      "para": 4212,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "肉搏流派",
+      "para": 4213,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "茶道呼吸法",
+      "para": 4215,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "真意我无（流派）",
+      "para": 4294,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "二虎流",
+      "para": 4343,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "白刃流派",
+      "para": 4475,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "太王四神剑",
+      "para": 4478,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "称号",
+      "para": 4513,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "战士类",
+      "para": 4514,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "御剑骑士",
+      "para": 4516,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "落第骑士",
+      "para": 4693,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "巴勒莫剑术",
+      "para": 4866,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "猩红凝视",
+      "para": 5024,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "地彗星",
+      "para": 5175,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "刺客类",
+      "para": 5288,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "暗杀者",
+      "para": 5290,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "远程类",
+      "para": 5384,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "神枪手",
+      "para": 5386,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "双枪手",
+      "para": 5511,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "白色死神",
+      "para": 5591,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "枪械匠婊",
+      "para": 5681,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "施法类",
+      "para": 5775,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "无光骑士",
+      "para": 5777,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "蕾忍·刀宗",
+      "para": 5884,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "狼之主",
+      "para": 6085,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "卢恩符文",
+      "para": 6209,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "魔剑士",
+      "para": 6448,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "奥术魔刃",
+      "para": 6499,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "元素剑豪",
+      "para": 6663,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "符文剑客",
+      "para": 6853,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "纯粹能量法师",
+      "para": 7074,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "月光学派",
+      "para": 7156,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "技巧类",
+      "para": 7375,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "食指",
+      "para": 7377,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "太吾绘卷",
+      "para": 7497,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "太吾开卡专长",
+      "para": 7628,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "奇书宝典",
+      "para": 7676,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "太吾志向",
+      "para": 7814,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "太吾物品-药品",
+      "para": 8014,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "太吾物品-剑",
+      "para": 8090,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "太吾门派功法",
+      "para": 8190,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "武当派",
+      "para": 8195,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "心法",
+      "para": 8196,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "剑法",
+      "para": 8296,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "拳法",
+      "para": 8421,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "绝技",
+      "para": 8548,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "身法",
+      "para": 8644,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "软兵",
+      "para": 8730,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "然山派",
+      "para": 8743,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 8,
+      "text": "剑法",
+      "para": 8747,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "狮相门",
+      "para": 8764,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "五仙教",
+      "para": 8783,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "太吾饰品",
+      "para": 8960,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "铁质饰品",
+      "para": 8962,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "石制饰品",
+      "para": 8978,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "修真",
+      "para": 8988,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "妖刀修真",
+      "para": 8990,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "能量池",
+      "para": 9059,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "五行内力",
+      "para": 9061,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 3,
+      "text": "物品",
+      "para": 9096,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "载具",
+      "para": 9098,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "轻重型载具",
+      "para": 9100,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "无支线轻型载具",
+      "para": 9102,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "基础兵器模板",
+      "para": 9120,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "科技本质",
+      "para": 9126,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "D级系列武器",
+      "para": 9127,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "D级手枪系列",
+      "para": 9128,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "魔幻本质",
+      "para": 9193,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "毒药",
+      "para": 9195,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "C级系列武器",
+      "para": 9327,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "C级长剑系列",
+      "para": 9328,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "C级步枪系列",
+      "para": 9345,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "C级魔法奇物",
+      "para": 9379,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "C级饰品系列",
+      "para": 9381,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "特异本质",
+      "para": 9407,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "B级系列武器",
+      "para": 9409,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "B级长剑系列",
+      "para": 9410,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "七日世界系列武器",
+      "para": 9424,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 4,
+      "text": "物品附魔与改造",
+      "para": 9565,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 5,
+      "text": "物品改造",
+      "para": 9566,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 6,
+      "text": "七日世界武器模组",
+      "para": 9576,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "通用枪械模组",
+      "para": 9593,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "快枪手模组",
+      "para": 9650,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "碎弹模组",
+      "para": 9670,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "弹射模组",
+      "para": 9690,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "电涌模组",
+      "para": 9710,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "灼烧模组",
+      "para": 9730,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "不稳定爆弹",
+      "para": 9751,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "猎人标记模组",
+      "para": 9771,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "重装阵地模组",
+      "para": 9796,
+      "source": "style.outlineLvl"
+    },
+    {
+      "level": 7,
+      "text": "冰霜漩涡模组",
+      "para": 9816,
+      "source": "style.outlineLvl"
+    }
+  ]
+}

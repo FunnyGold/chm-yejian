@@ -1,0 +1,59 @@
+<Window x:Class="ChmYeJiang.Views.IndexEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="关键字索引" Height="620" Width="900"
+        Background="White" WindowStartupLocation="CenterOwner"
+        FontFamily="Microsoft YaHei UI">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="SummaryText" FontSize="12.5" Margin="0,0,0,8"
+                   Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="270" />
+            </Grid.ColumnDefinitions>
+
+            <ListBox Grid.Column="0" x:Name="ItemList" BorderBrush="{StaticResource BorderBrushSoft}"
+                     FontFamily="Consolas, Microsoft YaHei UI" FontSize="12.5"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                     SelectionChanged="ItemList_SelectionChanged" />
+
+            <Border Grid.Column="1" Margin="12,0,0,0" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1"
+                    CornerRadius="8" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="关键字" FontSize="12" Margin="0,0,0,4" />
+                    <TextBox x:Name="KeywordBox" />
+                    <TextBlock Text="目标页面" FontSize="12" Margin="0,10,0,4" />
+                    <ComboBox x:Name="TargetBox" />
+                    <TextBlock Text="锚点（可空，如 h-1-2）" FontSize="12" Margin="0,10,0,4" />
+                    <TextBox x:Name="AnchorBox" />
+                    <Button Content="添加 / 更新" Style="{StaticResource PrimaryButton}"
+                            Margin="0,14,0,0" Click="AddOrUpdate_Click" />
+                    <Button Content="删除选中" Style="{StaticResource GhostButton}"
+                            Margin="0,8,0,0" Click="Delete_Click" />
+                    <Button Content="用页面标题生成候选" Style="{StaticResource GhostButton}"
+                            Margin="0,18,0,0" Click="Suggest_Click"
+                            ToolTip="仅在索引为空时适合使用" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                       Text="保存后写入 index.json，下次打包生成 k.hhk 并启用 Binary Index（CHM 的「索引」页签）。" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="保存" Style="{StaticResource PrimaryButton}" Click="Save_Click" />
+                <Button Content="取消" Style="{StaticResource GhostButton}" Margin="10,0,0,0"
+                        IsCancel="True" Click="Cancel_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,81 @@
+<Window x:Class="ChmYeJiang.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置" Height="560" Width="640"
+        Background="White" WindowStartupLocation="CenterOwner"
+        FontFamily="Microsoft YaHei UI" ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="外部工具" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8" />
+
+            <TextBlock Text="Python 路径（留空自动查找）" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+            <Grid Margin="0,4,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="PythonBox" />
+                <Button Grid.Column="1" Content="浏览…" Style="{StaticResource GhostButton}"
+                        Margin="8,0,0,0" Click="BrowsePython_Click" />
+            </Grid>
+
+            <TextBlock Text="Edge 路径（导出 PDF 用，留空自动查找）" FontSize="12"
+                       Foreground="{StaticResource MutedBrush}" />
+            <Grid Margin="0,4,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="EdgeBox" />
+                <Button Grid.Column="1" Content="浏览…" Style="{StaticResource GhostButton}"
+                        Margin="8,0,0,0" Click="BrowseEdge_Click" />
+            </Grid>
+
+            <TextBlock Text="构建默认参数" FontSize="13" FontWeight="SemiBold" Margin="0,4,0,8" />
+            <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,22,10">
+                    <TextBlock Text="切页层级" FontSize="12" Margin="0,0,8,0" />
+                    <TextBox x:Name="SplitBox" Width="52" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,22,10">
+                    <TextBlock Text="目录深度" FontSize="12" Margin="0,0,8,0" />
+                    <TextBox x:Name="TocBox" Width="52" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,22,10">
+                    <TextBlock Text="单页最多" FontSize="12" Margin="0,0,8,0" />
+                    <TextBox x:Name="MaxBox" Width="72" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,22,10">
+                    <TextBlock Text="单页最少" FontSize="12" Margin="0,0,8,0" />
+                    <TextBox x:Name="MinBox" Width="64" />
+                </StackPanel>
+            </WrapPanel>
+
+            <TextBlock Text="行为" FontSize="13" FontWeight="SemiBold" Margin="0,10,0,8" />
+            <CheckBox x:Name="WysiwygBox" Content="选中 HTML 页时默认进入改字模式（所见即所得）"
+                      FontSize="12.5" Margin="0,0,0,6" />
+            <CheckBox x:Name="OpenAfterBox" Content="构建 / 打包完成后自动打开 CHM"
+                      FontSize="12.5" Margin="0,0,0,6" />
+            <CheckBox x:Name="ClassicThemeBox" Content="经典灰色外观（WinCHM 风格）"
+                      FontSize="12.5" Margin="0,0,0,6" />
+            <CheckBox x:Name="FtsBox" Content="启用 CHM 全文检索（实验：含中文索引，体积约 +2.7 倍）"
+                      FontSize="12.5" Margin="0,0,0,6" />
+
+            <TextBlock x:Name="HintText" FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                       TextWrapping="Wrap" Margin="0,14,0,0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="打开配置文件所在目录" Style="{StaticResource GhostButton}"
+                    Click="OpenConfigDir_Click" Margin="0,0,10,0" />
+            <Button Content="保存" Style="{StaticResource PrimaryButton}" Click="Save_Click" />
+            <Button Content="取消" Style="{StaticResource GhostButton}" Margin="10,0,0,0"
+                    IsCancel="True" Click="Cancel_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
